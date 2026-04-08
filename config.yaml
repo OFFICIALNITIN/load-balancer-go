@@ -1,0 +1,7 @@
+port: 8080
+health_check_interval: 10s
+
+backends:
+  - url: "http://localhost:8081"
+  - url: "http://localhost:8082"
+  - url: "http://localhost:8083"
