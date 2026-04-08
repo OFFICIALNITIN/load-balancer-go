@@ -78,15 +78,17 @@ func main() {
 	}
 
 	log.Printf("Load Balancer starting on port %s", srv.Addr)
-	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-		log.Fatal(err)
-	}
+
+	go func() {
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatal(err)
+		}
+	}()
 
 	quit := make(chan os.Signal)
-
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
-
 	<-quit
+
 	log.Println("Shutdown signal received. Draining in-flight requests...")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
